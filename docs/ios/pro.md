@@ -17,6 +17,7 @@ Salt Player 的本地播放、音乐库管理和标准歌词功能免费使用�
 | 标签编辑 | 调整 Salt Player 音乐库中的歌曲信息，修改仅在本 App 生效，不写回原音频文件 |
 | 频谱动画 | 启用播放器频谱动画 |
 | iCloud 同步 | 在使用同一 iCloud 账户的 iPhone 和 iPad 间同步歌单及其封面、收藏、歌曲标签与听歌记录，用于生成听歌统计；不传输音频文件 |
+| CarPlay | 在支持 CarPlay 的车辆中浏览和播放音乐 |
 
 Apple Music 会员与 Pro 独立，不包含在 Pro 购买中。
 

@@ -38,7 +38,7 @@ Apple Music 会员与 Salt Player Pro 分开，购买 Pro 不包含 Apple Music 
 
 ## 可选的 Pro
 
-Pro 提供 Morvanium、均衡器、标签编辑、频谱动画和 iCloud 同步，可选择按月订阅、按年订阅或一次买断。具体价格以 App 内购买页面为准。
+Pro 提供 Morvanium、均衡器、标签编辑、频谱动画、iCloud 同步和 CarPlay，可选择按月订阅、按年订阅或一次买断。具体价格以 App 内购买页面为准。
 
 [查看 Pro 权益与购买说明 →](/ios/pro)
 
