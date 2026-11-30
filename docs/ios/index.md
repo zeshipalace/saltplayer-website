@@ -6,15 +6,17 @@ articleUpdate: false
 
 # Salt Player for iOS
 
+<script setup>
+import { appStore } from '../.vitepress/theme/downloadLinks'
+</script>
+
 在 iPhone 和 iPad 上整理与聆听自己的音乐
 
 Salt Player 以本地音乐播放为核心，让文件夹中的音频、设备的系统媒体库和自己的歌单各得其所。
 
 适用于 iOS 17、iPadOS 17 及更高版本。
 
-::: info 发布状态
-iPhone 与 iPad 版本尚未公开发布。正式上架后，本页将提供 App Store 下载入口。
-:::
+<a :href="appStore">在 App Store 下载</a>
 
 ## 从自己的音乐开始
 

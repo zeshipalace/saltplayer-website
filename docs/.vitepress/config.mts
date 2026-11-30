@@ -7,7 +7,9 @@ export default defineConfig({
   title: 'Salt Player',
   description: 'Salt Player 官方网站与使用文档',
   themeConfig: {
+    logo: { src: '/spa.png', alt: '' },
     nav: [
+      { text: '下载', link: '/download' },
       { text: '文档', link: '/guide/' },
       { text: 'iOS', link: '/ios/', activeMatch: '^/ios/' },
       { text: '新闻', link: '/news/' }
@@ -28,17 +30,18 @@ export default defineConfig({
             { text: '开始使用', link: '/ios/getting-started' },
             { text: 'Pro', link: '/ios/pro' },
             { text: '音频', link: '/ios/audio' },
+            { text: '更新日志', link: '/ios/changelog' },
             { text: '帮助与反馈', link: '/ios/#support' }
           ]
         }
       ],
       '/': [
-      { text: '简介', link: '/guide/' },
+      { text: '开始使用', link: '/guide/' },
       { text: '下载', link: '/download' },
       { text: '歌词', link: '/lyrics' },
       {
         text: '音频',
-        link: '/audio',
+        link: '/audio/',
         items: [
           { text: 'USB 独占模式', link: '/audio/usb-exclusive' }
         ]
@@ -46,7 +49,7 @@ export default defineConfig({
       { text: 'Morvanium', link: '/morvanium' },
       {
         text: '创意工坊',
-        link: '/workshop',
+        link: '/workshop/',
         items: [
           { text: '安装与管理 Mod', link: '/workshop/usage' },
           { text: '开发入门', link: '/workshop/getting-started' },

@@ -6,9 +6,13 @@ articleUpdate: false
 
 # 首版说明与更新日志
 
-## 1.0.0 首版准备中
+<script setup>
+import { appStore } from '../.vitepress/theme/downloadLinks'
+</script>
 
-iPhone 与 iPad 版本尚未公开发布。以下为首版功能说明，正式发布日期与 App Store 下载入口将在公开发布后补充。
+最新版本和更新内容可在 <a :href="appStore">App Store</a> 的版本记录中查看。
+
+## 1.0.0 首版
 
 ### 自己的音乐库
 
