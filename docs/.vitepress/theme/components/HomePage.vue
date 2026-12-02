@@ -7,7 +7,11 @@ import { homeCopy } from './homeCopy'
 const { localeIndex } = useData()
 const isEnglish = computed(() => localeIndex.value === 'en')
 const copy = computed(() => homeCopy[isEnglish.value ? 'en' : 'zh'])
-const downloadsPage = computed(() => withBase(isEnglish.value ? '/en/download.html' : '/download.html'))
+function siteLink(path: string) {
+  return withBase(isEnglish.value ? '/en' + path : path)
+}
+
+const downloadsPage = computed(() => siteLink('/download.html'))
 
 const platformGroups = computed(() => {
   const downloads = copy.value.downloads
@@ -111,7 +115,7 @@ const platformGroups = computed(() => {
           <div class="feature-copy">
             <h3 id="usb-title">{{ copy.usb.title }}</h3>
             <p>{{ copy.usb.description }}</p>
-            <a class="text-link" :href="withBase('/audio/usb-exclusive.html')">{{ copy.usb.link }}</a>
+            <a class="text-link" :href="siteLink('/audio/usb-exclusive.html')">{{ copy.usb.link }}</a>
           </div>
           <figure class="media-figure">
             <img
@@ -129,7 +133,7 @@ const platformGroups = computed(() => {
           <div>
             <dt>{{ copy.morvanium.title }}</dt>
             <dd>{{ copy.morvanium.description }}</dd>
-            <dd><a class="text-link" :href="withBase('/morvanium.html')">{{ copy.morvanium.link }}</a></dd>
+            <dd><a class="text-link" :href="siteLink('/morvanium.html')">{{ copy.morvanium.link }}</a></dd>
           </div>
           <div>
             <dt>{{ copy.maxAudio.title }}</dt>
@@ -139,7 +143,7 @@ const platformGroups = computed(() => {
           <div>
             <dt>{{ copy.pisces.title }}</dt>
             <dd>{{ copy.pisces.description }}</dd>
-            <dd><a class="text-link" :href="withBase(isEnglish ? '/en/ios/' : '/ios/audio.html')" :target="isEnglish ? '_self' : undefined">{{ copy.pisces.link }}</a></dd>
+            <dd><a class="text-link" :href="siteLink('/ios/audio.html')">{{ copy.pisces.link }}</a></dd>
           </div>
         </dl>
       </section>
@@ -169,7 +173,7 @@ const platformGroups = computed(() => {
             <div class="feature-copy">
               <h3 id="lyrics-title">{{ copy.lyrics.title }}</h3>
               <p>{{ copy.lyrics.description }}</p>
-              <a class="text-link" :href="withBase('/lyrics.html')">{{ copy.lyrics.link }}</a>
+              <a class="text-link" :href="siteLink('/lyrics.html')">{{ copy.lyrics.link }}</a>
             </div>
             <div class="lyrics-gallery">
               <figure class="media-figure">
@@ -227,7 +231,7 @@ const platformGroups = computed(() => {
           <div>
             <dt>{{ copy.workshop.title }}</dt>
             <dd>{{ copy.workshop.description }}</dd>
-            <dd><a class="text-link" :href="isEnglish ? 'https://steamcommunity.com/app/3009140/workshop/' : withBase('/workshop/')">{{ copy.workshop.link }}</a></dd>
+            <dd><a class="text-link" :href="siteLink('/workshop/')">{{ copy.workshop.link }}</a></dd>
           </div>
           <div>
             <dt>{{ copy.listenTogether.title }}</dt>

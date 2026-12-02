@@ -1,6 +1,7 @@
 import { inBrowser, useData } from 'vitepress'
-import Teek, { en as teekEnglish } from 'vitepress-theme-teek'
-import { h, watch } from 'vue'
+import Teek, { en as teekEnglish, TeekConfigProvider, TkLayout } from 'vitepress-theme-teek'
+import { defineComponent, h, watch } from 'vue'
+import { languageStorageKey } from '../language'
 
 import 'vitepress-theme-teek/index.css'
 import 'vitepress-theme-teek/theme-chalk/tk-code-block-mobile.css' // 移动端代码块样式优化
@@ -19,21 +20,16 @@ import './custom.css' // 项目级样式覆盖（修复一级标题渐变与行�
 
 export default {
   extends: Teek,
-  Layout: {
+  Layout: TeekConfigProvider(defineComponent({
     setup() {
       const { localeIndex } = useData()
       watch(localeIndex, locale => {
         if (!inBrowser) return
         try {
-          window.localStorage.setItem('saltplayer-language', locale === 'en' ? 'en' : 'zh')
-          const url = new URL(window.location.href)
-          url.searchParams.delete('lang')
-          window.history.replaceState(window.history.state, '', url)
-        } catch {
-          // Keep the explicit choice in the URL when storage is unavailable.
-        }
+          window.localStorage.setItem(languageStorageKey, locale === 'en' ? 'en' : 'zh')
+        } catch {}
       })
-      return () => h(Teek.Layout, { locale: localeIndex.value === 'en' ? teekEnglish : undefined })
+      return () => h(TkLayout, { locale: localeIndex.value === 'en' ? teekEnglish : undefined })
     }
-  }
+  }))
 }

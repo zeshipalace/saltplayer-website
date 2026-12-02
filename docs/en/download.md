@@ -35,7 +35,7 @@ You can also search for **Salt Player** in the Android app stores from Xiaomi, O
 
 ## iPhone and iPad
 
-<a :href="internationalAppStore">Download on the App Store</a> · <a href="/en/ios/" target="_self">About Salt Player for iPhone and iPad</a>
+<a :href="internationalAppStore">Download on the App Store</a> · [About Salt Player for iPhone and iPad](/en/ios/)
 
 Requires iOS 17 or iPadOS 17 or later. Local playback, library management, and standard lyrics are free to use.
 

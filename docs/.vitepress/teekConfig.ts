@@ -22,7 +22,9 @@ export const teekConfig = defineTeekConfig({
     enabled: true,
     collapseHeight: 700,
     langTextTransform: 'uppercase',
-    copiedDone: TkMessage => TkMessage.success('复制成功！')
+    copiedDone: TkMessage => TkMessage.success(
+      document.documentElement.lang === 'en' ? 'Copied!' : '复制成功！'
+    )
   },
   sidebarTrigger: true,
   vitePlugins: {

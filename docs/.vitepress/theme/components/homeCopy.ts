@@ -110,14 +110,14 @@ const en: typeof zh = {
   usb: {
     title: 'USB exclusive mode, tested on real hardware',
     description: 'We pair Android phones with DACs ranging from the HiBy W4 and iBasso DC series to the FiiO KA13. We check whether playback resumes after a sample-rate change and whether hardware volume is restored. You can export a USB diagnostics report from the player.',
-    link: 'Read the USB exclusive mode guide (Chinese)',
+    link: 'Read the USB exclusive mode guide',
     imageAlt: 'An Android phone connected to an iBasso DC04U. Salt Player shows USB exclusive mode at 192 kHz and the DAC shows PCM 192000.',
     caption: 'The player and iBasso DC04U both show 192 kHz during testing.',
   },
   morvanium: {
     title: 'On-device transitions with Morvanium',
     description: 'Morvanium analyses the beats, phrasing, and energy of two consecutive tracks to find where the next track should come in. A new song can enter as the previous one fades out. All analysis and mixing happen on your device.',
-    link: 'Learn about Morvanium (Chinese)',
+    link: 'Learn about Morvanium',
   },
   maxAudio: {
     title: 'Acoustic tuning with MaxAudio',
@@ -129,7 +129,7 @@ const en: typeof zh = {
   pisces: {
     title: 'One playback engine for desktop and iOS',
     description: 'Pisces powers gapless playback, precise seeking, and mixing. On Windows it supports WASAPI exclusive mode and ASIO. On iPhone and iPad, it follows system audio routing and handles interruptions such as incoming calls.',
-    link: 'About Salt Player for iPhone and iPad',
+    link: 'Explore audio output on iPhone and iPad',
   },
   featuresTitle: 'Your library and word-by-word lyrics',
   library: {
@@ -141,7 +141,7 @@ const en: typeof zh = {
   lyrics: {
     title: 'Lyrics that follow held notes and overlapping vocals',
     description: 'When a singer holds a note, the word stays lit. If two vocal parts carry different words at the same time, the desktop player can highlight both lines. Import your own SPL lyrics to keep their word-by-word timing.',
-    link: 'Read the lyrics guide (Chinese)',
+    link: 'Read the lyrics guide',
     desktop: {
       open: 'Open the full-size desktop lyrics image',
       imageAlt: 'Immersive playback on desktop with album artwork next to the highlighted lyrics',
@@ -164,7 +164,7 @@ const en: typeof zh = {
   workshop: {
     title: 'Community mods on Steam Workshop',
     description: 'Subscribe to community mods to change the lyrics view, edit tags in batches, or extend your listening stats. Developers can build and share their own extensions using the public mod API.',
-    link: 'Browse Steam Workshop',
+    link: 'Explore Workshop and the mod API',
   },
   listenTogether: {
     title: 'Listen Together (development preview)',
