@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { languageScript } from './language'
 import { teekConfig } from './teekConfig'
 
 export default defineConfig({
@@ -6,7 +7,55 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Salt Player',
   description: 'Salt Player 官方网站与使用文档',
+  head: [['script', {}, languageScript]],
+  locales: {
+    root: {
+      label: '简体中文',
+      lang: 'zh-CN',
+      link: '/?lang=zh',
+      // Teek writes its document analysis into each locale's theme config.
+      themeConfig: {
+        langMenuLabel: '切换语言'
+      }
+    },
+    en: {
+      label: 'English',
+      lang: 'en',
+      link: '/en/?lang=en',
+      description: 'The official Salt Player website',
+      themeConfig: {
+        nav: [
+          { text: 'Download', link: '/en/download' },
+          { text: 'iOS', link: '/en/ios/', target: '_self' }
+        ],
+        sidebar: [],
+        sidebarMenuLabel: 'Menu',
+        langMenuLabel: 'Change language',
+        outline: { label: 'On this page' },
+        darkModeSwitchLabel: 'Appearance',
+        returnToTopLabel: 'Return to top',
+        footerGroup: [
+          { title: 'About', links: [{ name: 'Moriafly', link: 'https://moriafly.com' }] },
+          { title: 'Related', links: [{ name: 'SaltUI', link: 'https://github.com/Moriafly/SaltUI' }] }
+        ]
+      }
+    }
+  },
+  transformHead({ pageData }) {
+    const { relativePath } = pageData
+    if (relativePath !== 'index.md' && relativePath !== 'en/index.md') return
+
+    const chineseHome = 'https://saltplayer.com/'
+    const englishHome = 'https://saltplayer.com/en/'
+    return [
+      ['link', { rel: 'canonical', href: relativePath === 'index.md' ? chineseHome : englishHome }],
+      ['link', { rel: 'alternate', hreflang: 'zh-CN', href: chineseHome }],
+      ['link', { rel: 'alternate', hreflang: 'en', href: englishHome }],
+      ['link', { rel: 'alternate', hreflang: 'x-default', href: chineseHome }]
+    ]
+  },
   themeConfig: {
+    i18nRouting: false,
     logo: { src: '/spa.png', alt: '' },
     nav: [
       { text: '下载', link: '/download' },

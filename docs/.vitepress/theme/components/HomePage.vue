@@ -1,61 +1,74 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import { appStore, googlePlay, microsoftStore, steam } from '../downloadLinks'
+import { useData, withBase } from 'vitepress'
+import { computed } from 'vue'
+import { appStore, googlePlay, internationalAppStore, microsoftStore, steam } from '../downloadLinks'
+import { homeCopy } from './homeCopy'
 
-const platformGroups = [
-  {
-    name: '手机与平板',
-    platforms: [
-      {
-        name: 'Android',
-        links: [
-          { label: '国内渠道', href: withBase('/download.html#android') },
-          { label: 'Google Play', href: googlePlay },
-        ],
-      },
-      {
-        name: 'iPhone 与 iPad',
-        links: [{ label: 'App Store', href: appStore }],
-      },
-      {
-        name: 'HarmonyOS',
-        links: [{ label: '安装指引', href: withBase('/download.html#harmonyos') }],
-      },
-    ],
-  },
-  {
-    name: '电脑',
-    platforms: [
-      {
-        name: 'Windows',
-        links: [
-          { label: 'Microsoft Store', href: microsoftStore },
-          { label: 'Steam', href: steam },
-        ],
-      },
-      {
-        name: 'Linux',
-        links: [{ label: 'Steam', href: steam }],
-      },
-    ],
-  },
-]
+const { localeIndex } = useData()
+const isEnglish = computed(() => localeIndex.value === 'en')
+const copy = computed(() => homeCopy[isEnglish.value ? 'en' : 'zh'])
+const downloadsPage = computed(() => withBase(isEnglish.value ? '/en/download.html' : '/download.html'))
+
+const platformGroups = computed(() => {
+  const downloads = copy.value.downloads
+  const regionalAndroid = {
+    label: downloads.android,
+    href: downloadsPage.value + (isEnglish.value ? '#android-apk' : '#android'),
+  }
+  const playStore = { label: 'Google Play', href: googlePlay }
+
+  return [
+    {
+      name: downloads.mobile,
+      platforms: [
+        {
+          name: 'Android',
+          links: isEnglish.value ? [playStore, regionalAndroid] : [regionalAndroid, playStore],
+        },
+        {
+          name: downloads.iphone,
+          links: [{ label: 'App Store', href: isEnglish.value ? internationalAppStore : appStore }],
+        },
+        {
+          name: 'HarmonyOS',
+          links: [{ label: downloads.harmony, href: downloadsPage.value + '#harmonyos' }],
+        },
+      ],
+    },
+    {
+      name: downloads.desktop,
+      platforms: [
+        {
+          name: 'Windows',
+          links: [
+            { label: 'Microsoft Store', href: microsoftStore },
+            { label: 'Steam', href: steam },
+          ],
+        },
+        {
+          name: 'Linux',
+          links: [{ label: 'Steam', href: steam }],
+        },
+      ],
+    },
+  ]
+})
 </script>
 
 <template>
-  <main class="salt-home">
+  <main class="salt-home" :class="{ 'salt-home-en': isEnglish }">
     <div class="salt-container">
       <section class="salt-hero" aria-labelledby="home-title">
         <div class="hero-copy">
-          <p class="product-name">椒盐音乐</p>
-          <h1 id="home-title">高山仰止，<br>律动非凡</h1>
-          <p class="hero-description"><strong>百万用户选择的本地音乐播放器品牌</strong></p>
-          <a class="primary-link" href="#download">下载椒盐音乐</a>
+          <p class="product-name">{{ copy.hero.name }}</p>
+          <h1 id="home-title">{{ copy.hero.title[0] }}<br>{{ copy.hero.title[1] }}</h1>
+          <p class="hero-description"><strong>{{ copy.hero.description }}</strong></p>
+          <a class="primary-link" href="#download">{{ copy.hero.download }}</a>
         </div>
         <div class="hero-art">
           <img
             :src="withBase('/media/home/android-player.webp')"
-            alt="椒盐音乐 Android 播放界面，显示专辑封面、歌词和播放控件"
+            :alt="copy.hero.imageAlt"
             width="613"
             height="1280"
             fetchpriority="high"
@@ -65,8 +78,8 @@ const platformGroups = [
 
       <section id="download" class="salt-section" aria-labelledby="download-title">
         <header class="section-heading">
-          <h2 id="download-title">在你的设备上听</h2>
-          <a class="text-link" :href="withBase('/download.html')">全部渠道与安装说明</a>
+          <h2 id="download-title">{{ copy.downloads.title }}</h2>
+          <a class="text-link" :href="downloadsPage">{{ copy.downloads.all }}</a>
         </header>
         <div class="download-groups">
           <div v-for="group in platformGroups" :key="group.name" class="download-group">
@@ -90,60 +103,60 @@ const platformGroups = [
 
       <section id="audio" class="salt-section audio-panel" aria-labelledby="audio-title">
         <header class="detail-intro">
-          <h2 id="audio-title">从 2020 年起，持续打磨本地播放</h2>
-          <p>USB 解码器切换采样率后为什么没声？把手机和解码器接起来复测，才能查清楚。兼容旧文件标签、排查锁屏切歌、验证设备重连，这些遇到过的问题，都为下一版留下了可以复用的测试经验。</p>
-          <a class="text-link" href="https://github.com/Moriafly/SaltPlayerSource/releases">查看开发与发布记录</a>
+          <h2 id="audio-title">{{ copy.audio.title }}</h2>
+          <p>{{ copy.audio.description }}</p>
+          <a class="text-link" href="https://github.com/Moriafly/SaltPlayerSource/releases">{{ copy.audio.link }}</a>
         </header>
         <article id="usb-exclusive" class="feature media-story usb-story" aria-labelledby="usb-title">
           <div class="feature-copy">
-            <h3 id="usb-title">用真机验证 USB 独占</h3>
-            <p>从 HiBy W4、iBasso DC 系列到 FiiO KA13，我们用不同的 Android 手机和 USB 解码器组合，排查切换采样率后是否正常出声、硬件音量能否恢复。遇到问题时，可以从播放器导出传输诊断报告。</p>
-            <a class="text-link" :href="withBase('/audio/usb-exclusive.html')">了解 USB 独占模式</a>
+            <h3 id="usb-title">{{ copy.usb.title }}</h3>
+            <p>{{ copy.usb.description }}</p>
+            <a class="text-link" :href="withBase('/audio/usb-exclusive.html')">{{ copy.usb.link }}</a>
           </div>
           <figure class="media-figure">
             <img
               :src="withBase('/media/home/usb-exclusive-dc04u.webp')"
-              alt="连接 iBasso DC04U 的 Android 手机。椒盐音乐显示 USB 独占和 192 kHz，解码器显示 PCM 192000。"
+              :alt="copy.usb.imageAlt"
               width="960"
               height="1280"
               loading="lazy"
               decoding="async"
             >
-            <figcaption>iBasso DC04U 真机测试，播放器和解码器均显示 192 kHz。</figcaption>
+            <figcaption>{{ copy.usb.caption }}</figcaption>
           </figure>
         </article>
         <dl class="detail-grid audio-details">
           <div>
-            <dt>Morvanium 在本机编排转场</dt>
-            <dd>分析相邻两首歌的节拍、乐句和能量，再决定下一首从哪里接进来。遇到渐弱的尾奏，下一首可以在余音里进入。分析和混音都在本机完成。</dd>
-            <dd><a class="text-link" :href="withBase('/morvanium.html')">了解 Morvanium</a></dd>
+            <dt>{{ copy.morvanium.title }}</dt>
+            <dd>{{ copy.morvanium.description }}</dd>
+            <dd><a class="text-link" :href="withBase('/morvanium.html')">{{ copy.morvanium.link }}</a></dd>
           </div>
           <div>
-            <dt>MaxAudio 声学调音</dt>
-            <dd>MaxAudio 是椒盐自研的声学计算模块。打开 Android 版的 <strong>MAX Audio 音乐厅氛围</strong>，播放器会实时加入混响。播放时可以随时开关，比较同一段音乐的空间感。</dd>
-            <dd><a class="text-link" href="https://moriafly.com/program/maxaudio.html">了解 MaxAudio</a></dd>
+            <dt>{{ copy.maxAudio.title }}</dt>
+            <dd>{{ copy.maxAudio.before }}<strong>{{ copy.maxAudio.effect }}</strong>{{ copy.maxAudio.after }}</dd>
+            <dd><a class="text-link" href="https://moriafly.com/program/maxaudio.html">{{ copy.maxAudio.link }}</a></dd>
           </div>
           <div>
-            <dt>桌面与 iOS 共用 Pisces 播放内核</dt>
-            <dd>无间隙播放、精确定位和混音由 Pisces 实现。Windows 支持 WASAPI 独占和 ASIO。iPhone 与 iPad 跟随系统切换音频输出，并处理来电等音频中断。</dd>
-            <dd><a class="text-link" :href="withBase('/ios/audio.html')">了解 iPhone 与 iPad 的音频输出</a></dd>
+            <dt>{{ copy.pisces.title }}</dt>
+            <dd>{{ copy.pisces.description }}</dd>
+            <dd><a class="text-link" :href="withBase(isEnglish ? '/en/ios/' : '/ios/audio.html')" :target="isEnglish ? '_self' : undefined">{{ copy.pisces.link }}</a></dd>
           </div>
         </dl>
       </section>
 
       <section id="features" class="salt-section" aria-labelledby="features-title">
-        <h2 id="features-title" class="features-title">曲库与逐字歌词</h2>
+        <h2 id="features-title" class="features-title">{{ copy.featuresTitle }}</h2>
         <div class="feature-grid">
           <article id="library" class="feature feature-library media-story" aria-labelledby="library-title">
             <div class="feature-copy">
-              <h3 id="library-title">文件搬走了，曲库记录还在</h3>
-              <p>给歌曲改名或把专辑搬到另一个文件夹，桌面版刷新曲库时可重新匹配文件，接回已有记录。存音乐的硬盘暂时拔掉时，曲库也会保留原有条目。</p>
-              <a class="text-link" href="https://moriafly.com/program/spw/doc/music-library.html">了解桌面版曲库</a>
+              <h3 id="library-title">{{ copy.library.title }}</h3>
+              <p>{{ copy.library.description }}</p>
+              <a class="text-link" href="https://moriafly.com/program/spw/doc/music-library.html">{{ copy.library.link }}</a>
             </div>
             <figure class="media-figure">
               <img
                 :src="withBase('/media/home/windows-album.webp')"
-                alt="椒盐音乐 Windows 版的专辑详情与曲目列表"
+                :alt="copy.library.imageAlt"
                 width="1200"
                 height="675"
                 loading="lazy"
@@ -154,36 +167,36 @@ const platformGroups = [
 
           <article id="lyrics" class="feature feature-lyrics" aria-labelledby="lyrics-title">
             <div class="feature-copy">
-              <h3 id="lyrics-title">歌词跟得上长音和合唱</h3>
-              <p>一个字唱得久，歌词的辉光也会延续。两段人声同时唱不同的词，桌面版可以同时高亮对应的两行。导入 SPL 歌词时，能保留逐字时间。</p>
-              <a class="text-link" :href="withBase('/lyrics.html')">了解歌词</a>
+              <h3 id="lyrics-title">{{ copy.lyrics.title }}</h3>
+              <p>{{ copy.lyrics.description }}</p>
+              <a class="text-link" :href="withBase('/lyrics.html')">{{ copy.lyrics.link }}</a>
             </div>
             <div class="lyrics-gallery">
               <figure class="media-figure">
-                <a :href="withBase('/media/home/lyrics-desktop.webp')" aria-label="查看桌面沉浸歌词大图">
+                <a :href="withBase('/media/home/lyrics-desktop.webp')" :aria-label="copy.lyrics.desktop.open">
                   <img
                     :src="withBase('/media/home/lyrics-desktop.webp')"
-                    alt="桌面沉浸播放界面，专辑封面与当前高亮的歌词并列显示"
+                    :alt="copy.lyrics.desktop.imageAlt"
                     width="1280"
                     height="975"
                     loading="lazy"
                     decoding="async"
                   >
                 </a>
-                <figcaption>桌面沉浸歌词</figcaption>
+                <figcaption>{{ copy.lyrics.desktop.caption }}</figcaption>
               </figure>
               <figure class="media-figure">
-                <a :href="withBase('/media/home/lyrics-horizontal.webp')" aria-label="查看横屏歌词翻译大图">
+                <a :href="withBase('/media/home/lyrics-horizontal.webp')" :aria-label="copy.lyrics.landscape.open">
                   <img
                     :src="withBase('/media/home/lyrics-horizontal.webp')"
-                    alt="横屏播放界面，同时显示专辑封面、英文逐字歌词和中文翻译"
+                    :alt="copy.lyrics.landscape.imageAlt"
                     width="1280"
                     height="589"
                     loading="lazy"
                     decoding="async"
                   >
                 </a>
-                <figcaption>横屏逐字歌词与翻译</figcaption>
+                <figcaption>{{ copy.lyrics.landscape.caption }}</figcaption>
               </figure>
             </div>
           </article>
@@ -191,34 +204,34 @@ const platformGroups = [
       </section>
 
       <section id="development" class="salt-section" aria-labelledby="development-title">
-        <h2 id="development-title" class="features-title">开源组件、创意工坊与开发预览</h2>
+        <h2 id="development-title" class="features-title">{{ copy.developmentTitle }}</h2>
         <article id="saltui" class="feature media-story saltui-story" aria-labelledby="saltui-title">
           <div class="feature-copy">
-            <h3 id="saltui-title">从播放器里走出来的 SaltUI</h3>
-            <p>SaltUI 从椒盐音乐的界面中提取，以 Apache 2.0 协议开源。手机上的底部面板可以在宽窗口里改为浮动面板。Emo Scroll 和 Qinalt 也使用了这套组件。</p>
-            <a class="text-link" href="https://github.com/Moriafly/SaltUI">查看 SaltUI</a>
+            <h3 id="saltui-title">{{ copy.saltui.title }}</h3>
+            <p>{{ copy.saltui.description }}</p>
+            <a class="text-link" href="https://github.com/Moriafly/SaltUI">{{ copy.saltui.link }}</a>
           </div>
           <figure class="media-figure">
             <img
               :src="withBase('/media/home/saltui-track-menu.webp')"
-              alt="桌面版半透明曲目菜单，含查看专辑、艺术家及在资源管理器中打开的入口"
+              :alt="copy.saltui.imageAlt"
               width="660"
               height="306"
               loading="lazy"
               decoding="async"
             >
-            <figcaption>Windows 版的曲目菜单</figcaption>
+            <figcaption>{{ copy.saltui.caption }}</figcaption>
           </figure>
         </article>
         <dl class="detail-grid">
           <div>
-            <dt>在创意工坊安装社区模组</dt>
-            <dd>想换歌词界面、批量整理标签，或扩展自己的听歌统计，可以在 Steam 创意工坊订阅社区模组。开发者也可以通过公开的模组 API 制作并分享扩展。</dd>
-            <dd><a class="text-link" :href="withBase('/workshop/')">浏览创意工坊与模组 API</a></dd>
+            <dt>{{ copy.workshop.title }}</dt>
+            <dd>{{ copy.workshop.description }}</dd>
+            <dd><a class="text-link" :href="isEnglish ? 'https://steamcommunity.com/app/3009140/workshop/' : withBase('/workshop/')">{{ copy.workshop.link }}</a></dd>
           </div>
           <div>
-            <dt>一起听（开发预览）</dt>
-            <dd>一起听参照房主实际出声的位置对齐播放，网络恢复后，落后的设备可以重新追上。手机投放已验证连续播放和重连。Steam 一起听已在两台 Windows 电脑上验证好友邀请、换曲和进度跳转。</dd>
+            <dt>{{ copy.listenTogether.title }}</dt>
+            <dd>{{ copy.listenTogether.description }}</dd>
           </div>
         </dl>
       </section>
@@ -319,6 +332,11 @@ const platformGroups = [
   font-weight: 760;
   line-height: 1.08;
   letter-spacing: -0.066em;
+}
+
+.salt-home-en .hero-copy h1 {
+  font-size: clamp(2rem, 7.1vw, 3.9rem);
+  letter-spacing: -0.058em;
 }
 
 .hero-description {
@@ -647,6 +665,10 @@ const platformGroups = [
 
   .hero-copy h1 {
     font-size: clamp(2.6rem, 5.85vw, 5.6rem);
+  }
+
+  .salt-home-en .hero-copy h1 {
+    font-size: clamp(2.4rem, 5.1vw, 4.8rem);
   }
 
   .hero-art {
