@@ -96,7 +96,7 @@ const platformGroups = computed(() => {
                     v-for="link in platform.links"
                     :key="link.label"
                     :href="link.href"
-                    :aria-label="`${platform.name} · ${link.label}`"
+                    :aria-label="`${platform.name} ${link.label}`"
                   >{{ link.label }}</a>
                 </div>
               </li>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml"
+    xmlns:ttm="http://www.w3.org/ns/ttml#metadata"
+    xmlns:tts="http://www.w3.org/ns/ttml#styling"
+    xmlns:itunes="http://music.apple.com/lyric-ttml-internal"
+    xml:lang="zh-Hans" itunes:timing="Word">
+  <body dur="00:00:18.000">
+    <div itunes:song-part="Verse">
+      <p begin="00:00:04.000" end="00:00:07.500">
+        <span begin="00:00:04.000" end="00:00:04.500" tts:color="#FFD38F">月</span><span begin="00:00:04.500" end="00:00:05.200" tts:color="#FFD38F">光</span><span begin="00:00:05.200" end="00:00:05.700">落</span><span begin="00:00:05.700" end="00:00:06.100">在</span><span begin="00:00:06.100" end="00:00:06.600">海</span><span begin="00:00:06.600" end="00:00:07.500">面</span>
+        <span ttm:role="x-roman" xml:lang="zh-Latn"><span begin="00:00:04.000" end="00:00:04.500">yuè</span> <span begin="00:00:04.500" end="00:00:05.200">guāng</span> <span begin="00:00:05.200" end="00:00:05.700">luò</span> <span begin="00:00:05.700" end="00:00:06.100">zài</span> <span begin="00:00:06.100" end="00:00:06.600">hǎi</span> <span begin="00:00:06.600" end="00:00:07.500">miàn</span></span>
+        <span ttm:role="x-translation" xml:lang="en">Moonlight falls on the sea</span>
+      </p>
+    </div>
+    <div itunes:song-part="Chorus">
+      <p begin="00:00:12.000" end="00:00:17.000">
+        <span begin="00:00:12.000" end="00:00:12.500">潮</span><span begin="00:00:12.500" end="00:00:13.000">声</span><span begin="00:00:13.000" end="00:00:13.500">带</span><span begin="00:00:13.500" end="00:00:14.000">我</span><span begin="00:00:14.000" end="00:00:14.500">回</span><span begin="00:00:14.500" end="00:00:16.000" tts:color="#9FE4FF">家</span>
+        <span ttm:role="x-roman" xml:lang="zh-Latn"><span begin="00:00:12.000" end="00:00:12.500">cháo</span> <span begin="00:00:12.500" end="00:00:13.000">shēng</span> <span begin="00:00:13.000" end="00:00:13.500">dài</span> <span begin="00:00:13.500" end="00:00:14.000">wǒ</span> <span begin="00:00:14.000" end="00:00:14.500">huí</span> <span begin="00:00:14.500" end="00:00:16.000">jiā</span></span>
+        <span ttm:role="x-translation" xml:lang="en">The sound of the tide leads me home</span>
+        <span ttm:role="x-bg" begin="00:00:15.500" end="00:00:17.000">回家</span>
+      </p>
+    </div>
+  </body>
+</tt>

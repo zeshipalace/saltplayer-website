@@ -160,4 +160,4 @@ API 的查询方法提供返回 `false` 的 JVM 默认实现，以兼容旧的 M
 此机制控制 Workshop API 提供的宿主能力。当前插件仍在宿主 JVM 内运行，权限声明和检查不构成操作系统沙箱。
 
 
-相关文档：[开发入门](getting-started) · [插件配置](configs) · [直接 Hook API](hook)。
+另见[开发入门](getting-started)、[插件配置](configs)、[直接 Hook API](hook)。

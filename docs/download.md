@@ -10,7 +10,7 @@ import { appStore, googlePlay, microsoftStore, steam } from './.vitepress/theme/
 
 选择与你的设备对应的安装渠道。各平台的功能和购买方式以对应版本说明为准。
 
-[Android](#android) · [iPhone 与 iPad](#iphone-与-ipad) · [Windows](#windows) · [HarmonyOS](#harmonyos) · [Linux](#linux)
+[Android](#android)&emsp;[iPhone 与 iPad](#iphone-与-ipad)&emsp;[Windows](#windows)&emsp;[HarmonyOS](#harmonyos)&emsp;[Linux](#linux)
 
 ## Android
 
@@ -29,7 +29,7 @@ import { appStore, googlePlay, microsoftStore, steam } from './.vitepress/theme/
 
 ## iPhone 与 iPad
 
-<a :href="appStore">在 App Store 下载</a> · [了解 iPhone 与 iPad 版](/ios/)
+<a :href="appStore">在 App Store 下载</a>&emsp;[了解 iPhone 与 iPad 版](/ios/)
 
 需要 iOS 17 或 iPadOS 17 及更高版本。本地播放、曲库管理和标准歌词可免费使用。
 

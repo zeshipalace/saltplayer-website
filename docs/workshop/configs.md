@@ -263,4 +263,4 @@ class MainPlugin(pluginContext: PluginContext) : SpwPlugin(pluginContext) {
 
 配置回调不保证运行在 UI 线程，更新界面时应切换到所用 UI 框架要求的线程，也不要在回调中无条件保存同一文件，以免重复触发变更。
 
-相关文档：[开发入门](getting-started) · [插件权限](permissions) · [发布 Mod](publishing)。
+另见[开发入门](getting-started)、[插件权限](permissions)、[发布 Mod](publishing)。

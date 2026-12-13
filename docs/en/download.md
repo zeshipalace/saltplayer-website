@@ -16,7 +16,7 @@ import { googlePlay, internationalAppStore, microsoftStore, steam } from '../.vi
 
 Choose the store or download channel for your device. Features and purchase options may vary by platform and channel.
 
-[Android](#android) · [iPhone and iPad](#iphone-and-ipad) · [Windows](#windows) · [HarmonyOS](#harmonyos) · [Linux](#linux)
+[Android](#android)&emsp;[iPhone and iPad](#iphone-and-ipad)&emsp;[Windows](#windows)&emsp;[HarmonyOS](#harmonyos)&emsp;[Linux](#linux)
 
 ## Android
 
@@ -35,7 +35,7 @@ You can also search for **Salt Player** in the Android app stores from Xiaomi, O
 
 ## iPhone and iPad
 
-<a :href="internationalAppStore">Download on the App Store</a> · [About Salt Player for iPhone and iPad](/en/ios/)
+<a :href="internationalAppStore">Download on the App Store</a>&emsp;[About Salt Player for iPhone and iPad](/en/ios/)
 
 Requires iOS 17 or iPadOS 17 or later. Local playback, library management, and standard lyrics are free to use.
 
